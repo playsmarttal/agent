@@ -1,0 +1,16 @@
+# PlaySmart Agent — Render Blueprint (Native Node, NOT Docker).
+services:
+  - type: web
+    name: playsmart-agent
+    runtime: node
+    region: frankfurt
+    buildCommand: npm ci
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_VERSION
+        value: "22.14.0"
+      - key: MCP_URL
+        sync: false
+      - key: SERVICE_TOKEN
+        sync: false
